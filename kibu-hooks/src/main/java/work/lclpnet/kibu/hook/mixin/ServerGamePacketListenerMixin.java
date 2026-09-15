@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.PositionMoveRotation;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.player.Abilities;
@@ -171,14 +172,15 @@ public abstract class ServerGamePacketListenerMixin {
     }
 
     @Inject(
-            method = "handleMovePlayer",
+            method = "handlePlayerPositionChange",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/server/level/ServerPlayer;getBoundingBox()Lnet/minecraft/world/phys/AABB;"
             ),
             cancellable = true
     )
-    public void kibu$preMove(ServerboundMovePlayerPacket packet, CallbackInfo ci) {
+    public void kibu$preMove(double requestedX, double requestedY, double requestedZ, float requestedYRot,
+                             float requestedXRot, boolean isOnGround, boolean horizontalCollision, CallbackInfo ci) {
         if (teleporting) return;
 
         if (Double.isNaN(lastX)) {
@@ -189,11 +191,11 @@ public abstract class ServerGamePacketListenerMixin {
             lastPitch = player.getXRot();
         }
 
-        double toX = clampHorizontal(packet.getX(lastX));
-        double toY = clampVertical(packet.getY(lastY));
-        double toZ = clampHorizontal(packet.getZ(lastZ));
-        float toYaw = Mth.wrapDegrees(packet.getYRot(lastYaw));
-        float toPitch = Mth.wrapDegrees(packet.getXRot(lastPitch));
+        double toX = clampHorizontal(requestedX);
+        double toY = clampVertical(requestedY);
+        double toZ = clampHorizontal(requestedZ);
+        float toYaw = Mth.wrapDegrees(requestedYRot);
+        float toPitch = Mth.wrapDegrees(requestedXRot);
 
         // check angle against last recorded position to debounce movement hook
         double distance = Math.pow(toX - lastX, 2) + Math.pow(toY - lastY, 2) + Math.pow(toZ - lastZ, 2);
@@ -239,14 +241,15 @@ public abstract class ServerGamePacketListenerMixin {
     }
 
     @Inject(
-            method = "handleMovePlayer",
+            method = "handlePlayerPositionChange",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/server/level/ServerPlayer;jumpFromGround()V",
                     shift = At.Shift.AFTER
             )
     )
-    public void kibu$onJump(ServerboundMovePlayerPacket packet, CallbackInfo ci) {
+    public void kibu$onJump(double requestedX, double requestedY, double requestedZ, float requestedYRot,
+                            float requestedXRot, boolean isOnGround, boolean horizontalCollision, CallbackInfo ci) {
         if (Double.isNaN(modifiedVelocityY)) return;
 
         Vec3 velocity = player.getDeltaMovement();
@@ -254,13 +257,14 @@ public abstract class ServerGamePacketListenerMixin {
     }
 
     @Inject(
-            method = "handleMovePlayer",
+            method = "handlePlayerPositionChange",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/server/level/ServerPlayer;move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V"
             )
     )
-    public void kibu$resetModifiedVelocityY(ServerboundMovePlayerPacket packet, CallbackInfo ci) {
+    public void kibu$resetModifiedVelocityY(double requestedX, double requestedY, double requestedZ, float requestedYRot,
+                                            float requestedXRot, boolean isOnGround, boolean horizontalCollision, CallbackInfo ci) {
         modifiedVelocityY = Double.NaN;
     }
 
@@ -319,14 +323,14 @@ public abstract class ServerGamePacketListenerMixin {
     }
 
     @Inject(
-            method = "handleAnimate",
+            method = "handlePunch",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/server/level/ServerPlayer;resetLastActionTime()V"
             )
     )
-    public void kibu$onHandSwing(ServerboundSwingPacket packet, CallbackInfo ci) {
-        PlayerSwingHandHook.HOOK.invoker().onSwingHand(player, packet.getHand());
+    public void kibu$onHandSwing(ServerboundPunchPacket packet, CallbackInfo ci) {
+        PlayerSwingHandHook.HOOK.invoker().onSwingHand(player, InteractionHand.MAIN_HAND);
     }
 
     @Inject(

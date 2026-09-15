@@ -28,7 +28,7 @@ public abstract class FarmlandBlockMixin extends Block {
             method = "fallOn",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/block/FarmlandBlock;turnToDirt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"
+                    target = "Lnet/minecraft/world/level/block/FarmlandBlock;turnToBaseBlock(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"
             ),
             cancellable = true
     )
@@ -58,11 +58,11 @@ public abstract class FarmlandBlockMixin extends Block {
     }
 
     @Inject(
-            method = "turnToDirt",
+            method = "turnToBaseBlock",
             at = @At("HEAD"),
             cancellable = true
     )
-    private static void kibu$setToDirt(Entity sourceEntity, BlockState state, Level level, BlockPos pos, CallbackInfo ci) {
+    private void kibu$setToDirt(Entity sourceEntity, BlockState state, Level level, BlockPos pos, CallbackInfo ci) {
         if (level instanceof ServerLevel serverWorld
                 && state.is(Blocks.FARMLAND)
                 && FarmlandMoistureChangeCallback.HOOK.invoker().onMoistureChange(serverWorld, pos, -1)) {

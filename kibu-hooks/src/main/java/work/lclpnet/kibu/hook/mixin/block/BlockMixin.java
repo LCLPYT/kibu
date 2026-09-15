@@ -3,12 +3,13 @@ package work.lclpnet.kibu.hook.mixin.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -68,11 +69,11 @@ public class BlockMixin {
     }
 
     @Inject(
-            method = "spawnDestroyParticles",
+            method = "spawnDestroyByEntityParticles",
             at = @At("HEAD"),
             cancellable = true
     )
-    public void kibu$onSpawnBreakParticles(Level level, Player player, BlockPos pos, BlockState state, CallbackInfo ci) {
+    public void kibu$onSpawnBreakParticles(Level level, @Nullable Entity entity, BlockPos pos, BlockState state, CallbackInfo ci) {
         if (BlockBreakParticleCallback.HOOK.invoker().onSpawnParticles(level, pos, state)) {
             ci.cancel();
         }

@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import work.lclpnet.kibu.hook.util.MixinUtils;
 
-@Mixin(targets = "net.minecraft.world.entity.animal.dolphin.Dolphin$PlayWithItemsGoal")
-public class DolphinEntity$PlayWithItemsGoalMixin {
+@Mixin(targets = "net.minecraft.world.entity.animal.dolphin.Dolphin$ItemGoal")
+public class DolphinEntity$ItemGoalMixin {
 
     @Shadow @Final
     Dolphin this$0;  // reference to the outer class, naming may change in the future

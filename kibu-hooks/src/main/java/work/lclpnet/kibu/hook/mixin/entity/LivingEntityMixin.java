@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -127,7 +128,7 @@ public class LivingEntityMixin {
             ),
             cancellable = true
     )
-    public void kibu$onDropItem(ItemStack itemStack, boolean randomly, boolean thrownFromHand, CallbackInfoReturnable<ItemEntity> cir, @Local(name = "entity") ItemEntity entity) {
+    public void kibu$onDropItem(ItemStack itemStack, boolean thrownFromHand, Prediction prediction, CallbackInfoReturnable<ItemEntity> cir, @Local(name = "entity") ItemEntity entity) {
         LivingEntity self = (LivingEntity) (Object) this;
 
         if (self instanceof ServerPlayer player && PlayerInventoryHooks.DROP_ITEM_ENTITY.invoker().onDropItemEntity(player, entity)) {

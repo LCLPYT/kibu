@@ -44,7 +44,7 @@ public class ItemFrameMixin {
             ),
             cancellable = true
     )
-    public void kibu$onPutIntoFrame(Player player, InteractionHand hand, Vec3 location, CallbackInfoReturnable<InteractionResult> cir, @Local ItemStack stack) {
+    public void kibu$onPutIntoFrame(Player player, InteractionHand hand, Vec3 location, CallbackInfoReturnable<InteractionResult> cir, @Local(name = "itemStack") ItemStack stack) {
         ItemFrame self = (ItemFrame) (Object) this;
 
         if (ItemFramePutItemCallback.HOOK.invoker().onPutIntoFrame(self, stack, player, hand)) {
@@ -56,7 +56,7 @@ public class ItemFrameMixin {
             method = "interact",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/decoration/ItemFrame;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"
+                    target = "Lnet/minecraft/world/entity/decoration/ItemFrame;playSound(Lnet/minecraft/sounds/SoundEvent;)V"
             ),
             cancellable = true
     )

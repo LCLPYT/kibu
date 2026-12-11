@@ -1,11 +1,12 @@
 package work.lclpnet.test;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -29,13 +30,13 @@ public class ImageMapCommand {
 
     public void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("kibu:imagemap")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.argument("name", StringArgumentType.string())
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                .then(Commands.argument("name", StringArgument.string())
                         .executes(this::giveMap)));
     }
 
     private int giveMap(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        String name = StringArgumentType.getString(ctx, "name");
+        String name = StringArgument.getString(ctx, "name");
         ServerPlayer player = ctx.getSource().getPlayerOrException();
 
         ctx.getSource().sendSystemMessage(Component.literal("Generating image map..."));

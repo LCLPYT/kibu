@@ -1,12 +1,13 @@
 package work.lclpnet.test;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -25,9 +26,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.concurrent.CompletableFuture;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.string;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+import static net.minecraft.commands.arguments.StringArgument.string;
 
 public class SchematicCommand {
 
@@ -37,7 +38,7 @@ public class SchematicCommand {
 
     private LiteralArgumentBuilder<CommandSourceStack> command() {
         return literal("kibu:schematic")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(literal("sponge.2")
                         .then(argument("name", string())
                                 .executes(this::sponge2)))
@@ -62,7 +63,7 @@ public class SchematicCommand {
     }
 
     private int sponge2(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        String name = StringArgumentType.getString(ctx, "name");
+        String name = StringArgument.getString(ctx, "name");
         ServerPlayer player = ctx.getSource().getPlayerOrException();
 
         loadAndPlace(ctx, read("schematics/" + name, SchematicFormats.SPONGE_V2), player);
@@ -71,7 +72,7 @@ public class SchematicCommand {
     }
 
     private int vanilla(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        String name = StringArgumentType.getString(ctx, "name");
+        String name = StringArgument.getString(ctx, "name");
         ServerPlayer player = ctx.getSource().getPlayerOrException();
 
         loadAndPlace(ctx, read("structures/" + name, VanillaStructureFormat.get(player.level().getServer())), player);

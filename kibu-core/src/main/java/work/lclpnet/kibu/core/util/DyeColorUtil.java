@@ -1,6 +1,7 @@
 package work.lclpnet.kibu.core.util;
 
 import net.minecraft.util.CommonColors;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.material.MapColor;
@@ -8,7 +9,7 @@ import net.minecraft.world.level.material.MapColor;
 /**
  * Color values of {@link DyeColor}.
  */
-public final class DyeColor {
+public final class DyeColorUtil {
 
     /**
      * Opaque ARGB text colors, as {@code DyeColor.getTextColor()} provided them before Minecraft 26.4.
@@ -33,7 +34,7 @@ public final class DyeColor {
             0xFF000000  // black
     );
 
-    private DyeColor() {}
+    private DyeColorUtil() {}
 
     /**
      * @param color The dye color.

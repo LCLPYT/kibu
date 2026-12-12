@@ -13,7 +13,7 @@ In your `build.gradle` build script, add this repository and dependency:
 ```groovy
 repositories {
     maven {
-        url "https://repo.lclpnet.work/repository/internal"
+        url "https://repo.lclpnet.work/releases"
     }
 }
 

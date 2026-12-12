@@ -12,7 +12,7 @@ repositories {
     mavenCentral()
     
     maven {
-        url "https://repo.lclpnet.work/repository/internal"
+        url "https://repo.lclpnet.work/releases"
     }
 }
 

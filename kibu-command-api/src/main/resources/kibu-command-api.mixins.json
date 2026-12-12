@@ -8,6 +8,7 @@
   },
   "mixins": [
     "CommandDispatcherMixin",
+    "CommandsMixin",
     "RootCommandNodeMixin"
   ]
 }

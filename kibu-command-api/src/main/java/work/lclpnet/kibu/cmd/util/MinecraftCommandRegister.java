@@ -10,10 +10,7 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.MinecraftServer;
-import work.lclpnet.kibu.cmd.type.CommandConsumer;
-import work.lclpnet.kibu.cmd.type.CommandFactory;
-import work.lclpnet.kibu.cmd.type.CommandRegister;
-import work.lclpnet.kibu.cmd.type.Initializable;
+import work.lclpnet.kibu.cmd.type.*;
 
 public class MinecraftCommandRegister implements CommandRegister<CommandSourceStack>, Initializable {
 
@@ -112,6 +109,10 @@ public class MinecraftCommandRegister implements CommandRegister<CommandSourceSt
         if (server == null) return;
 
         var commandManager = server.getCommands();
+
+        if (commandManager instanceof KibuRebuildableCommands rebuildable) {
+            rebuildable.kibu$rebuild();
+        }
 
         PlayerLookup.all(server).forEach(commandManager::sendCommands);
     }

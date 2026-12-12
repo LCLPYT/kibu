@@ -31,6 +31,7 @@ include 'kibu-map-api'
 include 'kibu-behaviour-api'
 include 'kibu-networking-api'
 include 'kibu-config-api'
+include 'kibu-core'
 
 
 include 'kibu-assets-api'

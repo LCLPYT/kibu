@@ -1,0 +1,18 @@
+plugins {
+    id 'java'
+}
+
+base {
+    archivesName = "kibu-core"
+}
+
+publishing {
+    publications {
+        named("mavenJava", MavenPublication) {
+            pom {
+                name = 'kibu-core'
+                description = 'Core utilities for Minecraft mods'
+            }
+        }
+    }
+}

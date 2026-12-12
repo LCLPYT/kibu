@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "kibu-core",
+	"version": "${version}",
+	"name": "Kibu Core",
+	"description": "Core utilities for Minecraft mods",
+	"authors": [
+		"LCLP"
+	],
+	"contact": {
+		"homepage": "https://github.com/LCLPYT/kibu",
+		"sources": "https://github.com/LCLPYT/kibu"
+	},
+	"license": "MIT",
+	"icon": "assets/kibu-core/icon.png",
+	"environment": "*",
+	"entrypoints": {},
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_compat}",
+		"java": ">=${java_version}"
+	},
+	"suggests": {},
+	"custom": {
+		"modmenu": {
+			"badges": ["library"],
+			"parent": "kibu"
+		}
+	}
+}
